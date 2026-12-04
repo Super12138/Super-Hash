@@ -3,7 +3,7 @@
     "explorer.fileNesting.patterns": {
         "tsconfig.json": "tsconfig.*.json, env.d.ts",
         "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
-        "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .prettier*, prettier*, .oxfmt*, oxfmt*, .editorconfig"
+        "package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxlint*, oxlint*, .prettier*, prettier*, .oxfmt*, oxfmt*, .editorconfig, x18n*"
     },
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "oxc.oxc-vscode",
@@ -12,16 +12,13 @@
     "[vue]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
-    "i18n-ally.localesPaths": ["src/locales"],
-    "i18n-ally.keystyle": "nested",
-    "i18n-ally.sourceLanguage": "zh-CN",
-    "[toml]": {
-        "editor.defaultFormatter": "tamasfe.even-better-toml"
-    },
     "[json]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
     "[typescript]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
     }
 }
