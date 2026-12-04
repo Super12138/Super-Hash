@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import "@mdui/icons/notifications-active--outlined.js";
-import { isTauri } from "@tauri-apps/api/core";
 import { snackbar } from "mdui";
 import "mdui/components/list-item.js";
 import "mdui/components/switch.js";
-import { Transition, watch } from "vue";
+import { watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { useNotification } from "@/composables/useNotification";
@@ -84,40 +83,41 @@ watch(
             "
         ></mdui-switch>
     </mdui-list-item>
-    <Transition name="slide-up">
-        <mdui-button v-if="checked" variant="tonal" @click="sendTestNotification">
-            {{ t("settings.system-notification.button") }}
-        </mdui-button>
-    </Transition>
+
+    <mdui-button
+        variant="tonal"
+        :class="{ expanded: checked }"
+        :inert="!checked"
+        @click="sendTestNotification"
+    >
+        {{ t("settings.system-notification.button") }}
+    </mdui-button>
 </template>
 
 <style lang="css" scoped>
 mdui-button {
+    display: block;
+    height: 0;
+    margin: 0 1rem;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+        height var(--mdui-motion-duration-medium1) var(--mdui-motion-easing-standard-accelerate),
+        margin var(--mdui-motion-duration-medium1) var(--mdui-motion-easing-standard-accelerate),
+        opacity var(--mdui-motion-duration-medium1) var(--mdui-motion-easing-standard-accelerate),
+        transform var(--mdui-motion-duration-medium1) var(--mdui-motion-easing-standard-accelerate);
+}
+
+mdui-button.expanded {
+    height: 40px;
     margin: 0.5rem 1rem;
-}
-
-.slide-up-enter-from {
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-.slide-up-enter-to {
     opacity: 1;
     transform: translateY(0);
-}
-
-.slide-up-leave-from {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.slide-up-leave-to {
-    opacity: 0;
-    transform: translateY(-10px);
-}
-
-.slide-up-enter-active,
-.slide-up-leave-active {
-    transition: all 0.25s ease-out;
+    transition:
+        height var(--mdui-motion-duration-medium2) var(--mdui-motion-easing-standard-decelerate),
+        margin var(--mdui-motion-duration-medium2) var(--mdui-motion-easing-standard-decelerate),
+        opacity var(--mdui-motion-duration-medium2) var(--mdui-motion-easing-standard-decelerate),
+        transform var(--mdui-motion-duration-medium2) var(--mdui-motion-easing-standard-decelerate);
 }
 </style>

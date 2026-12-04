@@ -2,7 +2,7 @@
 import "@mdui/icons/upload-file--outlined.js";
 import { useDropZone, useFileDialog } from "@vueuse/core";
 import "mdui/components/card.js";
-import { Teleport } from "vue";
+import { computed, Teleport } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { useFileInfo } from "@/utils/file";
@@ -15,6 +15,7 @@ const emit = defineEmits<{ (e: "changed", file: File): void }>();
 
 const { t } = useI18n();
 const fileInfo = useFileInfo(() => props.file);
+const hasFile = computed(() => props.file !== null && fileInfo.value !== "");
 
 // 拖拽文件
 const { isOverDropZone } = useDropZone(() => document.body, {
@@ -41,7 +42,7 @@ onChange((files: FileList | null) => {
         <mdui-icon-upload-file--outlined></mdui-icon-upload-file--outlined>
         <p class="file-choose-title">{{ t("choose-file.label") }}</p>
         <small>{{ t("choose-file.helper") }}</small>
-        <p class="file-info">{{ fileInfo }}</p>
+        <p class="file-info" :class="{ 'has-file': hasFile }">{{ fileInfo }}</p>
     </mdui-card>
 
     <Teleport to="body">
@@ -54,6 +55,8 @@ onChange((files: FileList | null) => {
 <style lang="css" scoped>
 .file-info {
     margin-top: 0.3rem;
+    height: 0;
+    opacity: 0;
     color: rgb(var(--mdui-color-on-surface-variant));
     overflow: hidden;
     text-overflow: ellipsis;
@@ -64,6 +67,14 @@ onChange((files: FileList | null) => {
     font-size: var(--mdui-typescale-label-medium-size) !important;
     letter-spacing: var(--mdui-typescale-label-medium-tracking) !important;
     font-weight: var(--mdui-typescale-label-medium-weight) !important;
+    transition:
+        height 0.3s ease,
+        opacity 0.2s ease;
+}
+
+.file-info.has-file {
+    height: var(--mdui-typescale-label-medium-line-height);
+    opacity: 1;
 }
 
 .file-choose-title {
