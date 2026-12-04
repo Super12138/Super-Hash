@@ -1,0 +1,4 @@
+allowBuilds: 
+    # 下面这俩用于 Cloudflare Pages Action 安装的 Wrangler，删除会部署失败
+    esbuild: true
+    workerd: true
