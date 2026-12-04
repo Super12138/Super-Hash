@@ -20,23 +20,27 @@ export interface NotificationOptions {
 export function useNotification() {
     const isSupported = useSupported(() => "Notification" in window);
 
-    // add more debug log
     async function isPermissionDenied() {
-        console.log("checking if permission is denied");
+        console.log("[Notification] Checking permission status...");
+
         if (isTauri()) {
-            console.log("in tauri");
+            console.log("[Notification] Running in Tauri environment.");
+
             const permission = await requestPermission();
-            console.log("permission in tauri:", permission);
+            console.log("[Notification] Tauri permission status:", permission);
+
             return permission === "denied";
         } else {
-            console.log("in browser");
-            console.log("permission in browser:", Notification.permission);
+            console.log("[Notification] Running in browser environment.");
+            console.log("[Notification] Browser permission status:", Notification.permission);
+
             return Notification.permission === "denied";
         }
     }
+
     async function permissionGranted() {
         if (isTauri()) {
-            console.log("in tauri");
+            console.log("[Notification] Checking Tauri permission status.");
 
             return await isPermissionGranted();
         }
@@ -56,13 +60,14 @@ export function useNotification() {
             return permission === "granted";
         } else {
             if (Notification.permission !== "denied") {
-                // 如果权限被用户明确拒绝就不再获取了
-                console.log("permission not granted, try to get");
+                // Do not request permission again if it was explicitly denied.
+                console.log("[Notification] Requesting browser notification permission...");
+
                 try {
                     const result = await Notification.requestPermission();
                     return result === "granted";
                 } catch (e) {
-                    console.error(e);
+                    console.error("[Notification] Failed to request browser permission:", e);
                     return false;
                 }
             } else {
@@ -73,7 +78,7 @@ export function useNotification() {
 
     async function sendOneNotification(options: NotificationOptions) {
         if (isTauri()) {
-            console.log("in Tauri env, send by tauri api");
+            console.log("[Notification] Sending notification via Tauri API.");
 
             sendNotification({
                 title: options.title || "",
@@ -81,14 +86,17 @@ export function useNotification() {
                 icon: options.icon,
             });
         } else {
-            console.log("in browser env, send by web api");
+            console.log("[Notification] Sending notification via Web API.");
+
             if (isAndroidDevice()) {
-                console.log("android device, send by service worker");
+                console.log("[Notification] Android detected, trying Service Worker notification.");
+
                 // refine by deepseek
                 if ("serviceWorker" in navigator) {
                     try {
                         const registration =
                             await navigator.serviceWorker.getRegistration("/sw.js");
+
                         if (registration) {
                             await registration.showNotification(options.title || "", {
                                 body: options.body,
@@ -100,14 +108,13 @@ export function useNotification() {
                             return;
                         }
                     } catch (swError) {
-                        console.warn("Service Worker notification failed:", swError);
+                        console.warn("[Notification] Service Worker notification failed:", swError);
                     }
                 }
 
                 try {
-                    console.log(
-                        "failed to send service worker notification, trying native notification"
-                    );
+                    console.log("[Notification] Falling back to native browser notification.");
+
                     new Notification(options.title || "", {
                         body: options.body,
                         lang: options.lang,
@@ -116,7 +123,10 @@ export function useNotification() {
                         icon: options.icon,
                     }).onclick = clickTrigger;
                 } catch (nativeError) {
-                    console.error("Native notification also failed:", nativeError);
+                    console.error(
+                        "[Notification] Native browser notification failed:",
+                        nativeError
+                    );
                 }
             } else {
                 new Notification(options.title || "", {
@@ -131,13 +141,16 @@ export function useNotification() {
     }
 
     async function send(options: NotificationOptions) {
-        console.log("permission.value", permissionGranted());
+        console.log("[Notification] Current permission status:", await permissionGranted());
+
         if (!isSupported.value) return;
+
         if (await permissionGranted()) {
-            console.log("permission granted");
+            console.log("[Notification] Permission granted, sending notification.");
             sendOneNotification(options);
         } else {
-            console.log("permission not granted");
+            console.log("[Notification] Permission not granted.");
+
             if (await getPermission()) {
                 sendOneNotification(options);
             }
