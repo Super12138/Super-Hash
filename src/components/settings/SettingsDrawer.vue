@@ -13,6 +13,7 @@ import { useAutoCopyStore } from "@/stores/settings/autoCopy";
 import { useAutoUpdateStore } from "@/stores/settings/autoUpdate";
 import { useCacheSizeStore } from "@/stores/settings/cacheSize";
 import { useSystemNotificationStore } from "@/stores/settings/systemNotification";
+import { isWeiXinEnvironment } from "@/utils/system.ts";
 
 import SettingsAbout from "./components/SettingsAbout.vue";
 import SettingsAlgorithmSuggest from "./components/SettingsAlgorithmSuggest.vue";
@@ -81,6 +82,7 @@ const closeDrawer = () => {
                 "
             />
             <SettingsSystemNotification
+                v-if="!isWeiXinEnvironment()"
                 :checked="systemNotificationStore.enable"
                 @change="
                     (value: boolean) => {

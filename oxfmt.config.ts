@@ -14,6 +14,7 @@ export default defineConfig({
         ".tauri/",
         "index.html",
         "pnpm-lock.yaml",
+        "pnpm-workspace.yaml",
         "src/assets/gpl.svg",
         "README.md",
         "README_EN.md",

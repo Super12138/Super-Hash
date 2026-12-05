@@ -6,7 +6,7 @@ import {
 } from "@tauri-apps/plugin-notification";
 import { createEventHook, useSupported } from "@vueuse/core";
 
-import { isAndroidDevice } from "@/utils/system";
+import { isAndroidDevice, isWeiXinEnvironment } from "@/utils/system";
 
 export interface NotificationOptions {
     title?: string;
@@ -18,8 +18,17 @@ export interface NotificationOptions {
 }
 
 export function useNotification() {
-    const isSupported = useSupported(() => "Notification" in window);
+    const { on: onClick, trigger: clickTrigger } = createEventHook<Event>();
 
+    const isSupported = useSupported(() => "Notification" in window && !isWeiXinEnvironment());
+
+    /**
+     * 检查通知权限是否被禁止
+     *
+     * 检测当前环境下通知权限是否被禁止。对于Tauri环境，可能会触发权限的索取（受Tauri API所限）
+     *
+     * @returns 是否被禁止
+     */
     async function isPermissionDenied() {
         console.log("[Notification] Checking permission status...");
 
@@ -30,14 +39,21 @@ export function useNotification() {
             console.log("[Notification] Tauri permission status:", permission);
 
             return permission === "denied";
-        } else {
-            console.log("[Notification] Running in browser environment.");
-            console.log("[Notification] Browser permission status:", Notification.permission);
-
-            return Notification.permission === "denied";
         }
+
+        console.log("[Notification] Running in browser environment.");
+        console.log("[Notification] Browser permission status:", Notification.permission);
+
+        if (!isSupported.value) return false;
+
+        return Notification.permission === "denied";
     }
 
+    /**
+     * 检查通知权限是否授予
+     *
+     * @returns 权限是否授予
+     */
     async function permissionGranted() {
         if (isTauri()) {
             console.log("[Notification] Checking Tauri permission status.");
@@ -52,27 +68,34 @@ export function useNotification() {
         );
     }
 
-    const { on: onClick, trigger: clickTrigger } = createEventHook<Event>();
-
+    /**
+     * 请求通知权限
+     *
+     * 向用户请求浏览器的通知权限，若用户明确禁止则不再请求。
+     *
+     * @returns 请求结果，成功/失败（若用户先前已经拒绝则返回false）
+     */
     async function getPermission() {
         if (isTauri()) {
             const permission = await requestPermission();
             return permission === "granted";
-        } else {
-            if (Notification.permission !== "denied") {
-                // Do not request permission again if it was explicitly denied.
-                console.log("[Notification] Requesting browser notification permission...");
+        }
 
-                try {
-                    const result = await Notification.requestPermission();
-                    return result === "granted";
-                } catch (e) {
-                    console.error("[Notification] Failed to request browser permission:", e);
-                    return false;
-                }
-            } else {
+        if (!isSupported.value) return false;
+
+        if (Notification.permission !== "denied") {
+            console.log("[Notification] Requesting browser notification permission...");
+
+            try {
+                const result = await Notification.requestPermission();
+                return result === "granted";
+            } catch (e) {
+                console.error("[Notification] Failed to request browser permission:", e);
                 return false;
             }
+        } else {
+            // 在用户明确禁止获取权限的情况下不再请求权限
+            return false;
         }
     }
 
@@ -140,6 +163,13 @@ export function useNotification() {
         }
     }
 
+    /**
+     * 对外发送系统通知的接口
+     *
+     * 它在发送通知前自动检查权限是否授权，未授权则会主动申请权限，符合运行时权限的相关标准。
+     *
+     * @param options 通知选项
+     */
     async function send(options: NotificationOptions) {
         console.log("[Notification] Current permission status:", await permissionGranted());
 
@@ -147,12 +177,12 @@ export function useNotification() {
 
         if (await permissionGranted()) {
             console.log("[Notification] Permission granted, sending notification.");
-            sendOneNotification(options);
+            await sendOneNotification(options);
         } else {
             console.log("[Notification] Permission not granted.");
 
             if (await getPermission()) {
-                sendOneNotification(options);
+                await sendOneNotification(options);
             }
         }
     }
