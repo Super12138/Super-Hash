@@ -7,9 +7,8 @@ import { Algorithms } from "@/interfaces/Algorithms";
 import { useAlgorithmSuggestStore } from "@/stores/settings/algorithmSuggest";
 import { useFileConfigurationStore } from "@/stores/ui/file-configuration";
 
-const props = defineProps<{ value: string; enabled: boolean }>();
-
-defineEmits<{ (e: "input", value: string): void }>();
+const value = defineModel<string>({ required: true });
+defineProps<{ enabled: boolean }>();
 
 const { t } = useI18n();
 
@@ -18,23 +17,23 @@ const isSuggestionSuccessful = ref<boolean>(false);
 const algorithmSuggestStore = useAlgorithmSuggestStore();
 const fileConfigurationStore = useFileConfigurationStore();
 
-const detectAndWritrAlgorithm = () => {
+const detectAndWriteAlgorithm = () => {
     if (algorithmSuggestStore.enable) {
-        switch (props.value.trim().length) {
+        switch (value.value.trim().length) {
             case 32:
-                fileConfigurationStore.setAlgorithm(Algorithms.MD5);
+                fileConfigurationStore.algorithm = Algorithms.MD5;
                 isSuggestionSuccessful.value = true;
                 break;
             case 40:
-                fileConfigurationStore.setAlgorithm(Algorithms.SHA1);
+                fileConfigurationStore.algorithm = Algorithms.SHA1;
                 isSuggestionSuccessful.value = true;
                 break;
             case 64:
-                fileConfigurationStore.setAlgorithm(Algorithms.SHA256);
+                fileConfigurationStore.algorithm = Algorithms.SHA256;
                 isSuggestionSuccessful.value = true;
                 break;
             case 96:
-                fileConfigurationStore.setAlgorithm(Algorithms.SHA384);
+                fileConfigurationStore.algorithm = Algorithms.SHA384;
                 isSuggestionSuccessful.value = true;
                 break;
             default:
@@ -63,12 +62,12 @@ watch(
         :disabled="!enabled"
         :value="value"
         @input="
-            (event: CustomEvent<void> & Event) => {
-                $emit('input', (event.target as HTMLInputElement).value.trim());
+            (e: Event) => {
+                value = (e.target as HTMLInputElement).value.trim();
             }
         "
-        @keyup.enter="detectAndWritrAlgorithm"
-        @change="detectAndWritrAlgorithm"
+        @keyup.enter="detectAndWriteAlgorithm"
+        @change="detectAndWriteAlgorithm"
     ></mdui-text-field>
 </template>
 

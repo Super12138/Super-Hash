@@ -11,7 +11,7 @@ import FadeOutInTransition from "../shared/FadeOutInTransition.vue";
 import DragTip from "./DragTip.vue";
 
 const props = defineProps<{ file: File | null }>();
-const emit = defineEmits<{ (e: "changed", file: File): void }>();
+const emit = defineEmits<{ changed: [file: File] }>();
 
 const { t } = useI18n();
 const fileInfo = useFileInfo(() => props.file);

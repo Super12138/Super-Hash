@@ -1,17 +1,16 @@
 <script setup lang="ts">
 import "mdui/components/menu-item.js";
 import "mdui/components/select.js";
-import { computed, watch } from "vue";
+import { computed } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { Algorithms, toAlgorithm } from "@/interfaces/Algorithms";
 
-const props = defineProps<{ value: Algorithms }>();
-defineEmits<{ (e: "change", value: Algorithms): void }>();
+const value = defineModel<Algorithms>({ required: true });
 
 const { t } = useI18n();
 
-const selectValue = computed(() => (props.value == Algorithms.Unselected ? "" : props.value));
+const selectValue = computed(() => (value.value === Algorithms.Unselected ? "" : value.value));
 </script>
 
 <template>
@@ -20,8 +19,8 @@ const selectValue = computed(() => (props.value == Algorithms.Unselected ? "" : 
         <mdui-select
             :value="selectValue"
             @change="
-                (e: CustomEvent<void> & Event) => {
-                    $emit('change', toAlgorithm((e.target as HTMLSelectElement).value));
+                (e: Event) => {
+                    value = toAlgorithm((e.target as HTMLSelectElement).value);
                 }
             "
             :placeholder="t('algorithm.placeholder')"

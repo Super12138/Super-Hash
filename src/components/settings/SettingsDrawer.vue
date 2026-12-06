@@ -28,11 +28,11 @@ import SettingsThemeColor from "./components/SettingsThemeColor.vue";
 
 const isOpen = defineModel<boolean>({ required: true });
 
-const cacheSizeStore = useCacheSizeStore();
-const algorithmSuggestStore = useAlgorithmSuggestStore();
-const systemNotificationStore = useSystemNotificationStore();
-const autoUpdateStore = useAutoUpdateStore();
-const autoCopyStore = useAutoCopyStore();
+const cacheSize = useCacheSizeStore();
+const algorithmSuggest = useAlgorithmSuggestStore();
+const systemNotification = useSystemNotificationStore();
+const autoUpdate = useAutoUpdateStore();
+const autoCopy = useAutoCopyStore();
 
 const { t } = useI18n();
 const settingsDrawer = useTemplateRef<NavigationDrawer>("settings-drawer");
@@ -65,48 +65,14 @@ const closeDrawer = () => {
             </mdui-button-icon>
         </div>
         <mdui-list style="flex-direction: column; justify-content: center; display: flex">
-            <SettingsCacheSize
-                :model-value="cacheSizeStore.size"
-                @update:model-value="
-                    (value: number) => {
-                        cacheSizeStore.setSize(value);
-                    }
-                "
-            />
-            <SettingsAlgorithmSuggest
-                :checked="algorithmSuggestStore.enable"
-                @change="
-                    (value: boolean) => {
-                        algorithmSuggestStore.setState(value);
-                    }
-                "
-            />
+            <SettingsCacheSize v-model="cacheSize.size" />
+            <SettingsAlgorithmSuggest v-model="algorithmSuggest.enable" />
             <SettingsSystemNotification
                 v-if="!isWeiXinEnvironment()"
-                :checked="systemNotificationStore.enable"
-                @change="
-                    (value: boolean) => {
-                        systemNotificationStore.setState(value);
-                    }
-                "
+                v-model="systemNotification.enable"
             />
-            <SettingsAutoCopy
-                :checked="autoCopyStore.enable"
-                @change="
-                    (value: boolean) => {
-                        autoCopyStore.setState(value);
-                    }
-                "
-            />
-            <SettingsAutoUpdate
-                v-if="enableAutoUpdate"
-                :checked="autoUpdateStore.enable"
-                @change="
-                    (value: boolean) => {
-                        autoUpdateStore.setState(value);
-                    }
-                "
-            />
+            <SettingsAutoCopy v-model="autoCopy.enable" />
+            <SettingsAutoUpdate v-if="enableAutoUpdate" v-model="autoUpdate.enable" />
             <SettingsThemeColor />
             <SettingsLanguage />
             <SettingsClearCache />

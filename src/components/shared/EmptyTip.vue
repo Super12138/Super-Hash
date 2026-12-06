@@ -1,17 +1,16 @@
 <script setup lang="ts">
-const props = defineProps<{
-    tip: string;
-}>();
+defineProps<{ tip: string }>();
 </script>
 
 <template>
-    <span>{{ props.tip }}</span>
+    <span>{{ tip }}</span>
 </template>
 
 <style lang="css" scoped>
 span {
     display: block;
     text-align: center;
+    color: var(--mdui-color-on-surface-variant);
     line-height: var(--mdui-typescale-body-large-line-height);
     font-size: var(--mdui-typescale-body-large-size);
     letter-spacing: var(--mdui-typescale-body-large-tracking);

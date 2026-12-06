@@ -24,7 +24,7 @@ const onConfirm = () => {
         dialogRef.value.open = false;
     }
     if (themeColorStore.color !== inputColor.value) {
-        themeColorStore.setColor(inputColor.value);
+        themeColorStore.color = inputColor.value;
     }
 };
 

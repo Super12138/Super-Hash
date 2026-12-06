@@ -5,10 +5,7 @@ import "mdui/components/button-icon.js";
 import "mdui/components/top-app-bar-title.js";
 import "mdui/components/top-app-bar.js";
 
-defineEmits<{
-    (e: "toggle-output"): void;
-    (e: "toggle-settings"): void;
-}>();
+defineEmits<{ "toggle-output": []; "toggle-settings": [] }>();
 </script>
 
 <template>

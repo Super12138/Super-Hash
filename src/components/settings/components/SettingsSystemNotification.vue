@@ -9,17 +9,17 @@ import { useI18n } from "vue-i18n";
 import { useNotification } from "@/composables/useNotification";
 import { NOTIFICATION_TAG } from "@/interfaces/constants";
 
-const props = defineProps<{
-    checked: boolean;
-}>();
-
-defineEmits<{
-    (e: "change", value: boolean): void;
-}>();
+const checked = defineModel<boolean>({ required: true });
 
 const { t } = useI18n();
 
 const { isSupported, isPermissionDenied, send } = useNotification();
+
+const toggle = () => {
+    if (isSupported) {
+        checked.value = !checked.value;
+    }
+};
 
 const sendTestNotification = async () => {
     if (!isSupported.value) {
@@ -52,19 +52,16 @@ const sendTestNotification = async () => {
     { immediate: true },
 ); */
 
-watch(
-    () => props.checked,
-    (enabled) => {
-        if (enabled) sendTestNotification();
-    }
-);
+watch(checked, (enabled) => {
+    if (enabled) sendTestNotification();
+});
 </script>
 
 <template>
     <mdui-list-item
         :headline="t('settings.system-notification.label')"
         :description="t('settings.system-notification.description')"
-        @click.self="if (isSupported) $emit('change', !checked);"
+        @click.self="toggle"
     >
         <mdui-icon-notifications-active--outlined
             slot="icon"
@@ -73,11 +70,9 @@ watch(
             slot="end-icon"
             :checked="checked"
             @change.self="
-                (e: CustomEvent<void> & Event) => {
-                    if (e.target && 'checked' in e.target) {
-                        if (isSupported) {
-                            $emit('change', (e.target as HTMLInputElement).checked);
-                        }
+                (e: Event) => {
+                    if (isSupported && e.target && 'checked' in e.target) {
+                        checked = (e.target as HTMLInputElement).checked;
                     }
                 }
             "

@@ -6,11 +6,7 @@ export const useSystemNotificationStore = defineStore(
     () => {
         const enable = ref(false);
 
-        function setState(newValue: boolean) {
-            enable.value = newValue;
-        }
-
-        return { enable, setState };
+        return { enable };
     },
     { persist: true }
 );

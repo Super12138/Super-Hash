@@ -6,12 +6,11 @@ import { useI18n } from "vue-i18n";
 
 import { Modes, toMode } from "@/interfaces/Modes";
 
-const props = defineProps<{ value: Modes }>();
-defineEmits<{ (e: "change", value: Modes): void }>();
+const value = defineModel<Modes>({ required: true });
 
 const { t } = useI18n();
 
-const selectValue = computed(() => (props.value === Modes.Unselected ? "" : props.value));
+const selectValue = computed(() => (value.value === Modes.Unselected ? "" : value.value));
 </script>
 
 <template>
@@ -20,8 +19,8 @@ const selectValue = computed(() => (props.value === Modes.Unselected ? "" : prop
         <mdui-select
             :value="selectValue"
             @change="
-                (e: CustomEvent<void> & Event) => {
-                    $emit('change', toMode((e.target as HTMLSelectElement).value));
+                (e: Event) => {
+                    value = toMode((e.target as HTMLSelectElement).value);
                 }
             "
             :placeholder="t('mode.placeholder')"

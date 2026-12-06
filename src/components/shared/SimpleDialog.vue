@@ -11,11 +11,7 @@ defineProps<{
     closeOnOverlayClick: boolean;
     enableCancelButton: boolean;
 }>();
-
-const emit = defineEmits<{
-    (e: "confirm"): void;
-    (e: "cancel"): void;
-}>();
+const emit = defineEmits<{ confirm: []; cancel: [] }>();
 
 const { t } = useI18n();
 const isOpen = defineModel<boolean>({ required: true });

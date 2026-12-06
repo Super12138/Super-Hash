@@ -29,7 +29,7 @@ const setLanguage = (languageTag: string) => {
         if (import.meta.env.DEV) {
             console.log(`Apply: ${languageTag}`);
         }
-        languageStore.setLanguage(languageTag);
+        languageStore.language = languageTag;
         locale.value = languageTag;
     }
 };
@@ -56,10 +56,10 @@ onMounted(() => {
         <mdui-list>
             <SettingsLanguageItem
                 v-for="language in APP_LANGUAGES"
-                :key="language.languageTag"
-                :display-name="language.displayName"
-                :checked="locale === language.languageTag"
-                @select="setLanguage(language.languageTag)"
+                :key="language.tag"
+                :name="language.name"
+                :checked="locale === language.tag"
+                @select="setLanguage(language.tag)"
             />
         </mdui-list>
     </mdui-dialog>

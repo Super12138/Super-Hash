@@ -6,15 +6,11 @@ export const useThemeColorStore = defineStore(
     () => {
         const color = ref("#0f032b");
 
-        function setColor(newColor: string) {
-            color.value = newColor;
-        }
-
         function $reset() {
             color.value = "#0f032b";
         }
 
-        return { color, setColor, $reset };
+        return { color, $reset };
     },
     { persist: true }
 );

@@ -99,6 +99,8 @@ const modeText = computed(() => {
             return t("mode.generate");
         case Modes.Unselected:
             return t("unselected");
+        default:
+            return t("unselected");
     }
 });
 

@@ -26,6 +26,7 @@
         "@tauri-apps/plugin-updater": "^2.14.1",
         "@vueuse/core": "^15.1.0",
         "crypto-js": "^4.2.0",
+        "filesize": "^11.0.35",
         "markdown-it": "^15.0.3",
         "mdui": "^2.1.5",
         "pinia": "^4.1.0",

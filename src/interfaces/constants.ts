@@ -5,12 +5,12 @@ export const UPDATE_URL = "https://api.github.com/repos/Super12138/Super-Hash/re
 
 export const APP_LANGUAGES: Language[] = [
     {
-        displayName: "中文（简体）",
-        languageTag: "zh-CN",
+        name: "中文（简体）",
+        tag: "zh-CN",
     },
     {
-        displayName: "English (United States)",
-        languageTag: "en-US",
+        name: "English (United States)",
+        tag: "en-US",
     },
 ];
 

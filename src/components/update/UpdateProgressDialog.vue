@@ -27,6 +27,8 @@ const description = computed(() => {
             return t("update-dialog.progress.finished");
         case DownloadStatus.Error:
             return t("update-dialog.progress.error");
+        default:
+            return "";
     }
 });
 

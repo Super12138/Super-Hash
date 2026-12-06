@@ -10,30 +10,18 @@ export const useFileConfigurationStore = defineStore("fileConfiguration", () => 
     // file
     const file = ref<File | null>(null);
     const hasFile = useFileNotBlankCheck(file);
-    function setFile(newFile: File) {
-        file.value = newFile;
-    }
 
     // mode
     const mode = ref<Modes>(Modes.Unselected);
     const isModeValid = computed(() => mode.value !== Modes.Unselected);
-    function setMode(newMode: Modes) {
-        mode.value = newMode;
-    }
 
     // algorithm
     const algorithm = ref<Algorithms>(Algorithms.Unselected);
     const isAlgorithmValid = computed(() => algorithm.value !== Algorithms.Unselected);
-    function setAlgorithm(newAlgorithm: Algorithms) {
-        algorithm.value = newAlgorithm;
-    }
 
     // checkSum
     const checkSum = ref<string>("");
     const isCheckSumValid = useNotBlankOrEmptyCheck(checkSum);
-    function setCheckSum(newCheckSum: string) {
-        checkSum.value = newCheckSum;
-    }
 
     function $reset() {
         file.value = null;
@@ -43,22 +31,14 @@ export const useFileConfigurationStore = defineStore("fileConfiguration", () => 
     }
 
     return {
-        // file
         file,
         hasFile,
-        setFile,
-        // mode
         mode,
         isModeValid,
-        setMode,
-        // algorithm
         algorithm,
         isAlgorithmValid,
-        setAlgorithm,
-        // checkSum
         checkSum,
         isCheckSumValid,
-        setCheckSum,
         $reset,
     };
 });

@@ -74,9 +74,9 @@ const enableCalculateBtn = computed(() =>
     currentFile.value ? currentFile.value.status !== FileStatus.Computing : true
 );
 
-const processFile = (file: File) => {
-    addFile(file);
-    fileConfig.setFile(file);
+const processFile = (newFile: File) => {
+    addFile(newFile);
+    fileConfig.file = newFile;
 };
 
 const calculateHash = () => {
@@ -156,8 +156,8 @@ onUnmounted(() => {
     <mdui-layout>
         <nav>
             <HashTopBar
-                @toggle-output="drawer.toggleOutputDrawer()"
-                @toggle-settings="drawer.toggleSettingsDrawer()"
+                @toggle-output="drawer.toggleOutputDrawer"
+                @toggle-settings="drawer.toggleSettingsDrawer"
             />
         </nav>
 
@@ -165,33 +165,11 @@ onUnmounted(() => {
             <main>
                 <FileSelector :file="fileConfig.file" @changed="processFile" />
                 <div class="options-container">
-                    <AlgorithmDropdown
-                        :value="fileConfig.algorithm"
-                        @change="
-                            (value: Algorithms) => {
-                                fileConfig.setAlgorithm(value);
-                            }
-                        "
-                    />
-                    <ModeDropdown
-                        :value="fileConfig.mode"
-                        @change="
-                            (value: Modes) => {
-                                fileConfig.setMode(value);
-                            }
-                        "
-                    />
+                    <AlgorithmDropdown v-model="fileConfig.algorithm" />
+                    <ModeDropdown v-model="fileConfig.mode" />
                 </div>
-                <CheckSumInput
-                    :value="fileConfig.checkSum"
-                    :enabled="isCheckMode"
-                    @input="
-                        (value: string) => {
-                            fileConfig.setCheckSum(value);
-                        }
-                    "
-                />
-                <CheckButton :disabled="!enableCalculateBtn" @click="calculateHash()" />
+                <CheckSumInput v-model="fileConfig.checkSum" :enabled="isCheckMode" />
+                <CheckButton :disabled="!enableCalculateBtn" @click="calculateHash" />
             </main>
         </mdui-layout-main>
     </mdui-layout>

@@ -4,13 +4,7 @@ import "mdui/components/switch.js";
 import "@mdui/icons/update--outlined.js";
 import { useI18n } from "vue-i18n";
 
-defineProps<{
-    checked: boolean;
-}>();
-
-defineEmits<{
-    (e: "change", value: boolean): void;
-}>();
+const checked = defineModel<boolean>({ required: true });
 
 const { t } = useI18n();
 </script>
@@ -19,16 +13,16 @@ const { t } = useI18n();
     <mdui-list-item
         :headline="t('settings.auto-update.label')"
         :description="t('settings.auto-update.description')"
-        @click.self="$emit('change', !checked)"
+        @click.self="checked = !checked"
     >
         <mdui-icon-update--outlined slot="icon"></mdui-icon-update--outlined>
         <mdui-switch
             slot="end-icon"
             :checked="checked"
             @change.self="
-                (e: CustomEvent<void> & Event) => {
+                (e: Event) => {
                     if (e.target && 'checked' in e.target) {
-                        $emit('change', (e.target as HTMLInputElement).checked);
+                        checked = (e.target as HTMLInputElement).checked;
                     }
                 }
             "

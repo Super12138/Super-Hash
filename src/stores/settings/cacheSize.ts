@@ -6,11 +6,7 @@ export const useCacheSizeStore = defineStore(
     () => {
         const size = ref(2048);
 
-        function setSize(newSize: number) {
-            size.value = newSize;
-        }
-
-        return { size, setSize };
+        return { size };
     },
     { persist: true }
 );

@@ -6,11 +6,7 @@ export const useAutoCopyStore = defineStore(
     () => {
         const enable = ref(true);
 
-        function setState(newValue: boolean) {
-            enable.value = newValue;
-        }
-
-        return { enable, setState };
+        return { enable };
     },
     { persist: true }
 );

@@ -5,16 +5,11 @@ export const useLanguageStore = defineStore(
     "language",
     () => {
         const language = ref(navigator.language);
-
-        function setLanguage(newLanguage: string) {
-            language.value = newLanguage;
-        }
-
         function $reset() {
             language.value = navigator.language;
         }
 
-        return { language, setLanguage, $reset };
+        return { language, $reset };
     },
     { persist: true }
 );

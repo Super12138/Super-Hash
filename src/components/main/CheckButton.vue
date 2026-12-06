@@ -3,7 +3,7 @@ import "mdui/components/button.js";
 import { useI18n } from "vue-i18n";
 
 defineProps<{ disabled: boolean }>();
-defineEmits<{ (e: "click"): void }>();
+defineEmits<{ click: [] }>();
 
 const { t } = useI18n();
 </script>
