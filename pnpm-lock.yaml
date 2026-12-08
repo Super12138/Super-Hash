@@ -83,7 +83,7 @@ importers:
         version: 0.9.1(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
       '@x18n/core':
         specifier: ^0.1.14
-        version: 0.1.14(typescript@6.0.3)
+        version: 0.1.15(typescript@6.0.3)
       npm-run-all2:
         specifier: ^9.1.0
         version: 9.1.0
@@ -1725,8 +1725,8 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@x18n/core@0.1.14':
-    resolution: {integrity: sha512-gQWKzyX2B9Ppl3AG6Fcls+bshqUJMhfbgtzbFeKlDKNE6IS/w7VSHkm/NLEnLEfxTenwFFQAAPL5NO7i/Ke0Fw==}
+  '@x18n/core@0.1.15':
+    resolution: {integrity: sha512-5Fk7faOaiMOodTUMx8nK+ezgxbIny97fQjK4MATWvczW1WiUu1BO+ngSwGbA/tXwGtMQT32v0fCSl/C0Czs87g==}
 
   acorn@8.19.0:
     resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
@@ -4791,7 +4791,7 @@ snapshots:
     dependencies:
       vue: 3.5.47(typescript@6.0.3)
 
-  '@x18n/core@0.1.14(typescript@6.0.3)':
+  '@x18n/core@0.1.15(typescript@6.0.3)':
     dependencies:
       nostics: 1.4.0
       valibot: 1.5.0(typescript@6.0.3)
