@@ -68,16 +68,16 @@ importers:
         version: 14.2.0
       '@types/node':
         specifier: ^26.6.11
-        version: 26.6.11
+        version: 26.6.12
       '@types/semver':
         specifier: ^7.8.0
         version: 7.8.0
       '@vite-pwa/assets-generator':
         specifier: ^2.0.0
-        version: 2.0.0(@types/node@26.6.11)
+        version: 2.0.0(@types/node@26.6.12)
       '@vitejs/plugin-vue':
         specifier: ^6.1.1
-        version: 6.1.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
+        version: 6.1.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
       '@vue/tsconfig':
         specifier: ^0.9.1
         version: 0.9.1(typescript@6.0.3)(vue@3.5.47(typescript@6.0.3))
@@ -98,16 +98,16 @@ importers:
         version: 6.0.3
       vite:
         specifier: ^8.4.1
-        version: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-html:
         specifier: ^3.2.2
-        version: 3.2.2(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))
+        version: 3.2.2(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@26.6.11))(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@26.6.12))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
       vite-plugin-vue-devtools:
         specifier: ^8.2.1
-        version: 8.2.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
+        version: 8.2.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))
       vue-tsc:
         specifier: ^3.3.14
         version: 3.4.1(typescript@6.0.3)
@@ -1586,8 +1586,8 @@ packages:
   '@types/mdurl@2.0.0':
     resolution: {integrity: sha512-RGdgjQUZba5p6QEFAVx2OGb8rQDL/cPRG7GiedRzMcJ1tYnUANBncjbSB1NRGwbvjcPeikRABz2nshyPk1bhWg==}
 
-  '@types/node@26.6.11':
-    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/resolve@1.20.2':
     resolution: {integrity: sha512-60BCwRFOZCQhDncwQdxxeOEEkbc5dIMccYLwbxsS4TUNeVECQ/pBJ0j09mrHOl/JJvpRPGwO9SvE4nR2Nb/a4Q==}
@@ -4606,7 +4606,7 @@ snapshots:
 
   '@types/mdurl@2.0.0': {}
 
-  '@types/node@26.6.11':
+  '@types/node@26.6.12':
     dependencies:
       undici-types: 8.9.0
 
@@ -4618,21 +4618,21 @@ snapshots:
 
   '@types/web-bluetooth@0.0.22': {}
 
-  '@vite-pwa/assets-generator@2.0.0(@types/node@26.6.11)':
+  '@vite-pwa/assets-generator@2.0.0(@types/node@26.6.12)':
     dependencies:
       cac: 7.1.1
       consola: 3.4.2
       picocolors: 1.1.1
-      sharp: 0.35.6(@types/node@26.6.11)
-      sharp-ico: 0.1.5(@types/node@26.6.11)
+      sharp: 0.35.6(@types/node@26.6.12)
+      sharp-ico: 0.1.5(@types/node@26.6.12)
       unconfig: 7.5.0
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vitejs/plugin-vue@6.1.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))':
+  '@vitejs/plugin-vue@6.1.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
       vue: 3.5.47(typescript@6.0.3)
 
   '@volar/language-core@2.4.33':
@@ -6009,15 +6009,15 @@ snapshots:
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
 
-  sharp-ico@0.1.5(@types/node@26.6.11):
+  sharp-ico@0.1.5(@types/node@26.6.12):
     dependencies:
       decode-ico: 0.4.1
       ico-endec: 0.1.6
-      sharp: 0.35.6(@types/node@26.6.11)
+      sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
       - '@types/node'
 
-  sharp@0.35.6(@types/node@26.6.11):
+  sharp@0.35.6(@types/node@26.6.12):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -6048,7 +6048,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
 
   shebang-command@2.0.0:
     dependencies:
@@ -6291,17 +6291,17 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  vite-dev-rpc@2.0.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)):
+  vite-dev-rpc@2.0.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       birpc: 4.2.0
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
-      vite-hot-client: 2.2.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
+      vite-hot-client: 2.2.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))
 
-  vite-hot-client@2.2.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)):
+  vite-hot-client@2.2.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
 
-  vite-plugin-html@3.2.2(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)):
+  vite-plugin-html@3.2.2(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       '@rollup/pluginutils': 4.2.1
       colorette: 2.0.20
@@ -6315,9 +6315,9 @@ snapshots:
       html-minifier-terser: 6.1.0
       node-html-parser: 5.4.2
       pathe: 0.2.0
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
 
-  vite-plugin-inspect@11.4.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)):
+  vite-plugin-inspect@11.4.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       ansis: 4.5.0
       error-stack-parser-es: 1.0.5
@@ -6327,37 +6327,37 @@ snapshots:
       perfect-debounce: 2.1.0
       sirv: 3.0.2
       unplugin-utils: 0.3.2
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
-      vite-dev-rpc: 2.0.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
+      vite-dev-rpc: 2.0.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))
 
-  vite-plugin-pwa@2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@26.6.11))(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1):
+  vite-plugin-pwa@2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@26.6.12))(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1):
     dependencies:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
       workbox-build: 7.4.1
       workbox-window: 7.4.1
     optionalDependencies:
-      '@vite-pwa/assets-generator': 2.0.0(@types/node@26.6.11)
+      '@vite-pwa/assets-generator': 2.0.0(@types/node@26.6.12)
     transitivePeerDependencies:
       - supports-color
 
-  vite-plugin-vue-devtools@8.2.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)):
+  vite-plugin-vue-devtools@8.2.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))(vue@3.5.47(typescript@6.0.3)):
     dependencies:
       '@vue/devtools-core': 8.2.1(vue@3.5.47(typescript@6.0.3))
       '@vue/devtools-kit': 8.2.1
       '@vue/devtools-shared': 8.2.1
       sirv: 3.0.2
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
-      vite-plugin-inspect: 11.4.1(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))
-      vite-plugin-vue-inspector: 6.0.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4))
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
+      vite-plugin-inspect: 11.4.1(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))
+      vite-plugin-vue-inspector: 6.0.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4))
       vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
       - '@nuxt/kit'
       - supports-color
 
-  vite-plugin-vue-inspector@6.0.0(vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)):
+  vite-plugin-vue-inspector@6.0.0(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       '@babel/core': 7.29.17
       '@babel/plugin-proposal-decorators': 7.29.17(@babel/core@7.29.17)
@@ -6368,11 +6368,11 @@ snapshots:
       '@vue/compiler-dom': 3.5.47
       kolorist: 1.8.0
       magic-string: 0.30.21
-      vite: 8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4)
     transitivePeerDependencies:
       - supports-color
 
-  vite@8.4.2(@types/node@26.6.11)(jiti@2.7.0)(terser@5.51.4):
+  vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(terser@5.51.4):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -6380,7 +6380,7 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 26.6.11
+      '@types/node': 26.6.12
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
