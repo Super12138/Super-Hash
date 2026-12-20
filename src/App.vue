@@ -32,14 +32,12 @@ import PWABadage from "./components/shared/PWABadage.vue";
 import SimpleDialog from "./components/shared/SimpleDialog.vue";
 import UpdateDialog from "./components/update/UpdateDialog.vue";
 import { useFileList } from "./composables/useFileList.ts";
-import { Algorithms } from "./interfaces/Algorithms";
 import { FileStatus } from "./interfaces/FileStatus.ts";
 import { Modes } from "./interfaces/Modes";
 import { Platform } from "./interfaces/Platform.ts";
 import type { MainPostData, ProgressInfo, WorkerPostData } from "./interfaces/WorkerMessage";
 import { WorkerResult } from "./interfaces/WorkerResults";
-import { useCacheSizeStore } from "./stores/settings/cacheSize";
-import { useThemeColorStore } from "./stores/settings/themeColor";
+import { useAppSettingsStore } from "./stores/settings/appSettings.ts";
 import { useDrawerStore } from "./stores/ui/drawer.ts";
 import { useFileConfigurationStore } from "./stores/ui/file-configuration";
 
@@ -62,8 +60,7 @@ const { data: workerData, post, terminate } = useWebWorker(fileWorker);
 
 // 各种 Store
 const fileConfig = useFileConfigurationStore();
-const themeColor = useThemeColorStore();
-const cacheSize = useCacheSizeStore();
+const appSettings = useAppSettingsStore();
 const drawer = useDrawerStore();
 
 const enablePWA = Platform.isWeb || Platform.isDev;
@@ -111,7 +108,6 @@ const calculateHash = () => {
     const msg: MainPostData = {
         file: fileConfig.file!,
         algorithm: fileConfig.algorithm,
-        chunkSize: cacheSize.size,
     };
 
     post(msg);
@@ -136,9 +132,9 @@ watch(workerData, (workerResult: WorkerPostData) => {
     }
 });
 
-themeColor.$subscribe(
+appSettings.$subscribe(
     (mutation, state) => {
-        setColorScheme(state.color);
+        setColorScheme(state.themeColor);
     },
     { immediate: true }
 );

@@ -5,14 +5,14 @@ import { onMounted, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { APP_LANGUAGES } from "@/interfaces/constants";
-import { useLanguageStore } from "@/stores/settings/language";
+import { useAppSettingsStore } from "@/stores/settings/appSettings.ts";
 
 import SettingsLanguageItem from "./SettingsLanguageItem.vue";
 
 const { t, locale } = useI18n();
 const isOpen = defineModel<boolean>({ required: true });
 const dialogRef = useTemplateRef<Dialog>("dialog");
-const languageStore = useLanguageStore();
+const appSettings = useAppSettingsStore();
 
 const onClosed = () => {
     isOpen.value = false;
@@ -20,27 +20,27 @@ const onClosed = () => {
 
 const setLanguage = (languageTag: string) => {
     if (import.meta.env.DEV) {
-        console.log(`Selected: ${languageTag}`);
+        console.log(`[Language] Selected: ${languageTag}`);
     }
     if (dialogRef.value) {
         dialogRef.value.open = false;
     }
-    if (languageStore.language !== languageTag) {
+    if (appSettings.language !== languageTag) {
         if (import.meta.env.DEV) {
-            console.log(`Apply: ${languageTag}`);
+            console.log(`[Language] Apply: ${languageTag}`);
         }
-        languageStore.language = languageTag;
+        appSettings.language = languageTag;
         locale.value = languageTag;
     }
 };
 
-languageStore.$subscribe((mutation, state) => {
+appSettings.$subscribe((mutation, state) => {
     locale.value = state.language;
 });
 
 // TODO: 确认一下这种写法和 immediate 的效果一样
 onMounted(() => {
-    locale.value = languageStore.language;
+    locale.value = appSettings.language;
 });
 </script>
 

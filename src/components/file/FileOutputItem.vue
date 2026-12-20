@@ -13,8 +13,7 @@ import { Algorithms } from "@/interfaces/Algorithms";
 import { NOTIFICATION_TAG } from "@/interfaces/constants";
 import { FileStatus } from "@/interfaces/FileStatus";
 import { Modes } from "@/interfaces/Modes";
-import { useAutoCopyStore } from "@/stores/settings/autoCopy";
-import { useSystemNotificationStore } from "@/stores/settings/systemNotification";
+import { useAppSettingsStore } from "@/stores/settings/appSettings.ts";
 import { formatTime } from "@/utils/text.ts";
 
 import FileDialog from "./FileDialog.vue";
@@ -26,8 +25,7 @@ const { t } = useI18n();
 const isDialogOpen = ref<boolean>(false);
 const isChecksumMatch = ref<boolean>(false);
 
-const autoCopyStore = useAutoCopyStore();
-const systemNotificationStore = useSystemNotificationStore();
+const appSettings = useAppSettingsStore();
 
 const { copy, isSupported: isClipboardSupported } = useClipboard();
 const {
@@ -117,8 +115,8 @@ watch(
                 props.fileItem.hash!.trim().toLocaleLowerCase() ===
                 props.fileItem.checkSum!.trim().toLowerCase();
         }
-        if (autoCopyStore.enable) copyHash();
-        if (systemNotificationStore.enable) {
+        if (appSettings.autoCopyEnable) copyHash();
+        if (appSettings.systemNotificationEnable) {
             if (!isNotifcationSupported.value) {
                 snackbar({ message: t("notification.not-supported") });
                 return;

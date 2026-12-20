@@ -32,6 +32,10 @@ export const OPEN_SOURCE_LIBRARIES: OpenSourceLibrary[] = [
         url: "https://github.com/brix/crypto-js",
     },
     {
+        name: "hash-wasm",
+        url: "https://github.com/Daninet/hash-wasm",
+    },
+    {
         name: "MDUI",
         url: "https://github.com/zdhxiong/mdui",
     },

@@ -22,15 +22,6 @@
     },
     "settings": {
         "label": "Settings",
-        "cache-size": {
-            "label": "Single Cache Size",
-            "description": "The size of each cached file when sharding cache files. Larger values improve read speed but consume more memory",
-            "tips": {
-                "blank": "Cache size cannot be empty",
-                "less-0": "Cache size must be greater than 0",
-                "length-exceed": "Cache size cannot exceed 5 digits"
-            }
-        },
         "system-notification": {
             "label": "System Notification",
             "description": "Send system notification when computation is complete",

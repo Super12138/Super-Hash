@@ -64,6 +64,7 @@ If you want to contribute to Super Hash, please read [CONTRIBUTING.md](CONTRIBUT
 - [Pinia](https://github.com/vuejs/pinia)
 - [Vite](https://github.com/vitejs/vite)
 - [CryptoJS](https://github.com/brix/crypto-js)
+- [hash-wasm](https://github.com/Daninet/hash-wasm)
 - [MDUI](https://github.com/zdhxiong/mdui)
 - [Tauri](https://github.com/tauri-apps/tauri)
 - [SemVer](https://github.com/semver/semver)

@@ -8,18 +8,13 @@ import { useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { Platform } from "@/interfaces/Platform.ts";
-import { useAlgorithmSuggestStore } from "@/stores/settings/algorithmSuggest";
-import { useAutoCopyStore } from "@/stores/settings/autoCopy";
-import { useAutoUpdateStore } from "@/stores/settings/autoUpdate";
-import { useCacheSizeStore } from "@/stores/settings/cacheSize";
-import { useSystemNotificationStore } from "@/stores/settings/systemNotification";
+import { useAppSettingsStore } from "@/stores/settings/appSettings.ts";
 import { isWeiXinEnvironment } from "@/utils/system.ts";
 
 import SettingsAbout from "./components/SettingsAbout.vue";
 import SettingsAlgorithmSuggest from "./components/SettingsAlgorithmSuggest.vue";
 import SettingsAutoCopy from "./components/SettingsAutoCopy.vue";
 import SettingsAutoUpdate from "./components/SettingsAutoUpdate.vue";
-import SettingsCacheSize from "./components/SettingsCacheSize.vue";
 import SettingsClearCache from "./components/SettingsClearCache.vue";
 import SettingsLanguage from "./components/SettingsLanguage.vue";
 import SettingsReset from "./components/SettingsReset.vue";
@@ -28,11 +23,7 @@ import SettingsThemeColor from "./components/SettingsThemeColor.vue";
 
 const isOpen = defineModel<boolean>({ required: true });
 
-const cacheSize = useCacheSizeStore();
-const algorithmSuggest = useAlgorithmSuggestStore();
-const systemNotification = useSystemNotificationStore();
-const autoUpdate = useAutoUpdateStore();
-const autoCopy = useAutoCopyStore();
+const appSettings = useAppSettingsStore();
 
 const { t } = useI18n();
 const settingsDrawer = useTemplateRef<NavigationDrawer>("settings-drawer");
@@ -65,14 +56,13 @@ const closeDrawer = () => {
             </mdui-button-icon>
         </div>
         <mdui-list style="flex-direction: column; justify-content: center; display: flex">
-            <SettingsCacheSize v-model="cacheSize.size" />
-            <SettingsAlgorithmSuggest v-model="algorithmSuggest.enable" />
+            <SettingsAlgorithmSuggest v-model="appSettings.algorithmSuggestEnable" />
             <SettingsSystemNotification
                 v-if="!isWeiXinEnvironment()"
-                v-model="systemNotification.enable"
+                v-model="appSettings.systemNotificationEnable"
             />
-            <SettingsAutoCopy v-model="autoCopy.enable" />
-            <SettingsAutoUpdate v-if="enableAutoUpdate" v-model="autoUpdate.enable" />
+            <SettingsAutoCopy v-model="appSettings.autoCopyEnable" />
+            <SettingsAutoUpdate v-if="enableAutoUpdate" v-model="appSettings.autoUpdateEnable" />
             <SettingsThemeColor />
             <SettingsLanguage />
             <SettingsClearCache />

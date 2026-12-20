@@ -4,7 +4,7 @@ import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 
 import { Algorithms } from "@/interfaces/Algorithms";
-import { useAlgorithmSuggestStore } from "@/stores/settings/algorithmSuggest";
+import { useAppSettingsStore } from "@/stores/settings/appSettings";
 import { useFileConfigurationStore } from "@/stores/ui/file-configuration";
 
 const value = defineModel<string>({ required: true });
@@ -14,11 +14,11 @@ const { t } = useI18n();
 
 const isSuggestionSuccessful = ref<boolean>(false);
 
-const algorithmSuggestStore = useAlgorithmSuggestStore();
+const appSettings = useAppSettingsStore();
 const fileConfigurationStore = useFileConfigurationStore();
 
 const detectAndWriteAlgorithm = () => {
-    if (algorithmSuggestStore.enable) {
+    if (appSettings.algorithmSuggestEnable) {
         switch (value.value.trim().length) {
             case 32:
                 fileConfigurationStore.algorithm = Algorithms.MD5;
