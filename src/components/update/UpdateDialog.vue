@@ -16,6 +16,8 @@ import { useAppSettingsStore } from "@/stores/settings/appSettings.ts";
 import RichDialog from "../shared/RichDialog.vue";
 import UpdateProgressDialog from "./UpdateProgressDialog.vue";
 
+const TAG = "[Updater]";
+
 const { t } = useI18n();
 const markdownIt = new MarkdownIt({
     html: true,
@@ -54,7 +56,11 @@ watch(data, (responseData) => {
     let releaseData: GitHubRelease;
     try {
         releaseData = JSON.parse(responseData) as GitHubRelease;
-    } catch {
+    } catch (err) {
+        console.error(`${TAG} 解析更新响应失败`, {
+            error: err,
+            response: responseData,
+        });
         snackbar({
             message: t("update-dialog.invalid-response"),
         });
@@ -64,7 +70,11 @@ watch(data, (responseData) => {
     const remoteVer = releaseData.tag_name.replace(/^v/, "");
     newVersion.value = releaseData.name;
     if (lt(VERSION_NAME, remoteVer)) {
-        console.log("检测到新版本");
+        console.log(`${TAG} 检测到新版本`, {
+            currentVersion: VERSION_NAME,
+            remoteVersion: remoteVer,
+            releaseName: releaseData.name,
+        });
         // TODO: 不要直接用字符串切割
         const bodyParts = releaseData.body.split("# 🚀 更新内容");
         if (bodyParts !== undefined && bodyParts[1] !== undefined) {
@@ -74,7 +84,10 @@ watch(data, (responseData) => {
             isUpdateDialogOpen.value = true;
         }
     } else {
-        console.log("当前版本已是最新");
+        console.log(`${TAG} 当前版本已是最新`, {
+            currentVersion: VERSION_NAME,
+            remoteVersion: remoteVer,
+        });
         snackbar({ message: t("update-dialog.check-update.latest") });
     }
 });
@@ -82,7 +95,7 @@ watch(data, (responseData) => {
 watch(error, (err) => {
     if (!err || !appSettings.autoUpdateEnable) return;
     if (err.name !== "AbortError") {
-        console.error(err);
+        console.error(`${TAG} 检查更新失败`, { error: err });
         snackbar({ message: t("update-dialog.check-update.error", { error: err }) });
     }
 });
@@ -94,7 +107,7 @@ const downloadUpdate = async () => {
 
         const update = await check();
         if (update) {
-            console.log(`Tauri Updater：发现更新 ${update.version}`);
+            console.info(`${TAG} 发现更新`, { version: update.version });
             let downloaded = 0;
             let totalSize = 0;
             downloadStatus.value = DownloadStatus.Started;
@@ -104,7 +117,7 @@ const downloadUpdate = async () => {
                     case "Started":
                         if (event.data.contentLength) {
                             totalSize = event.data.contentLength;
-                            console.log(`Tauri Updater：文件大小 ${totalSize} 字节`);
+                            console.log(`${TAG} 更新包大小`, { totalSize });
                         }
                         downloadStatus.value = DownloadStatus.Downloading;
                         break;
@@ -118,13 +131,13 @@ const downloadUpdate = async () => {
                 }
             });
 
-            console.log("Tauri Updater：更新包下载完成");
+            console.info(`${TAG} 更新包下载完成`);
             await relaunch();
         }
     } catch (error) {
         downloadStatus.value = DownloadStatus.Error;
         downloadProgress.value = 0;
-        console.error("Tauri Updater：更新失败", error);
+        console.error(`${TAG} 更新失败`, { error });
         snackbar({ message: t("update-dialog.failed", { error: error }) });
     }
 };
