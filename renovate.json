@@ -12,5 +12,6 @@
             "matchUpdateTypes": ["minor", "patch"]
         }
     ],
-    "minimumReleaseAge": "3 days"
+    "minimumReleaseAge": "3 days",
+    "schedule": ["* * 1,15 * *"]
 }
