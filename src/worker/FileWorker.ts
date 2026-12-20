@@ -1,3 +1,4 @@
+import { Estimation } from "arrival-time";
 import {
     createMD5,
     createSHA1,
@@ -13,6 +14,7 @@ import type { MainPostData, WorkerPostData } from "@/interfaces/WorkerMessage";
 import { WorkerResult } from "@/interfaces/WorkerResults";
 
 const TAG = "[FileWorker]";
+const estimation = new Estimation();
 
 let hasher: IHasher | null = null;
 let hashingAlgorithm: Algorithms | null = null;
@@ -38,7 +40,6 @@ function getHasher(algorithm: Algorithms) {
 
 self.onmessage = async (ev: MessageEvent) => {
     const { file, algorithm }: MainPostData = ev.data;
-    const startTime = performance.now();
 
     if (hasher) {
         if (hashingAlgorithm !== algorithm) {
@@ -60,6 +61,9 @@ self.onmessage = async (ev: MessageEvent) => {
     const reader = file.stream().getReader();
     let loadedBytes = 0;
 
+    estimation.reset();
+
+    console.log(`${TAG} Start reading.`);
     while (true) {
         const { done, value } = await reader.read();
 
@@ -68,25 +72,22 @@ self.onmessage = async (ev: MessageEvent) => {
             break;
         }
 
+        hasher.update(value);
+
         loadedBytes += value.byteLength;
-        console.log(TAG + "Just read a chunk:", value);
 
-        const elapsedTime = (performance.now() - startTime) / 1000; // 秒
-        const bytesPerSecond = loadedBytes / elapsedTime;
-
-        const remainingSize = file.size - loadedBytes;
-        const remainingTime = remainingSize / bytesPerSecond;
+        const progress = loadedBytes / file.size;
+        const measure = estimation.update(loadedBytes, file.size);
 
         const msg: WorkerPostData = {
             type: WorkerResult.Progress,
             data: {
-                progress: loadedBytes / file.size,
-                estimatedRemainingTime: remainingTime,
+                progress: progress,
+                estimatedRemainingTime: measure.estimate / 1000,
             },
         };
-        self.postMessage(msg);
 
-        hasher.update(value);
+        self.postMessage(msg);
     }
 
     const hash = hasher.digest();
@@ -94,4 +95,6 @@ self.onmessage = async (ev: MessageEvent) => {
 
     const msg: WorkerPostData = { type: WorkerResult.Result, data: hash };
     self.postMessage(msg);
+
+    estimation.reset();
 };
