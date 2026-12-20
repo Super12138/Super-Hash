@@ -76,7 +76,7 @@ self.onmessage = async (ev: MessageEvent) => {
 
         loadedBytes += value.byteLength;
 
-        const progress = loadedBytes / file.size;
+        const progress = file.size > 0 ? loadedBytes / file.size : 1;
         const measure = estimation.update(loadedBytes, file.size);
 
         const msg: WorkerPostData = {

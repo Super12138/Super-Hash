@@ -11,7 +11,7 @@ import { useI18n } from "vue-i18n";
 import { UPDATE_URL } from "@/interfaces/constants";
 import { DownloadStatus } from "@/interfaces/DownloadingStatus";
 import type { GitHubRelease } from "@/interfaces/GitHubRelease";
-import { useAutoUpdateStore } from "@/stores/settings/autoUpdate";
+import { useAppSettingsStore } from "@/stores/settings/appSettings.ts";
 
 import RichDialog from "../shared/RichDialog.vue";
 import UpdateProgressDialog from "./UpdateProgressDialog.vue";
@@ -23,7 +23,7 @@ const markdownIt = new MarkdownIt({
     typographer: true,
 });
 
-const autoUpdateStore = useAutoUpdateStore();
+const appSettings = useAppSettingsStore();
 
 const isUpdateDialogOpen = ref<boolean>(false);
 const isProgressDialogOpen = ref<boolean>(false);
@@ -40,7 +40,7 @@ const { isFetching, error, data, abort, execute } = useFetch<string>(UPDATE_URL,
 });
 
 watch(
-    () => autoUpdateStore.enable,
+    () => appSettings.autoUpdateEnable,
     (enabled) => {
         if (enabled) execute();
         else if (isFetching.value) abort();
@@ -49,7 +49,7 @@ watch(
 );
 
 watch(data, (responseData) => {
-    if (!responseData || !autoUpdateStore.enable) return;
+    if (!responseData || !appSettings.autoUpdateEnable) return;
 
     let releaseData: GitHubRelease;
     try {
@@ -80,7 +80,7 @@ watch(data, (responseData) => {
 });
 
 watch(error, (err) => {
-    if (!err || !autoUpdateStore.enable) return;
+    if (!err || !appSettings.autoUpdateEnable) return;
     if (err.name !== "AbortError") {
         console.error(err);
         snackbar({ message: t("update-dialog.check-update.error", { error: err }) });

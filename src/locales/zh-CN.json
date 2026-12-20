@@ -22,15 +22,6 @@
     },
     "settings": {
         "label": "设置",
-        "cache-size": {
-            "label": "单次缓存大小",
-            "description": "分片缓存文件时单次缓存文件大小，数值越大读取速度越快，但会占用更多内存",
-            "tips": {
-                "blank": "单次缓存大小不能为空",
-                "length-exceed": "单次缓存大小不能超过 5 位",
-                "less-0": "单次缓存大小不能为 0 或负数"
-            }
-        },
         "system-notification": {
             "label": "系统通知",
             "description": "在计算完成后发送系统通知",

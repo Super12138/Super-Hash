@@ -4,7 +4,6 @@ import type { WorkerResult } from "./WorkerResults";
 export interface MainPostData {
     file: File;
     algorithm: Algorithms;
-    chunkSize: number;
 }
 
 export interface WorkerPostData {

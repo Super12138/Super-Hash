@@ -6,14 +6,14 @@ import type { Dialog } from "mdui/components/dialog.js";
 import { ref, useTemplateRef } from "vue";
 import { useI18n } from "vue-i18n";
 
-import { useThemeColorStore } from "@/stores/settings/themeColor";
+import { useAppSettingsStore } from "@/stores/settings/appSettings";
 
 const { t } = useI18n();
 const isOpen = defineModel<boolean>({ required: true });
 const dialogRef = useTemplateRef<Dialog>("dialog");
-const themeColorStore = useThemeColorStore();
+const appSettings = useAppSettingsStore();
 
-const inputColor = ref<string>(themeColorStore.color);
+const inputColor = ref<string>(appSettings.themeColor);
 
 const onClosed = () => {
     isOpen.value = false;
@@ -23,8 +23,8 @@ const onConfirm = () => {
     if (dialogRef.value) {
         dialogRef.value.open = false;
     }
-    if (themeColorStore.color !== inputColor.value) {
-        themeColorStore.color = inputColor.value;
+    if (appSettings.themeColor !== inputColor.value) {
+        appSettings.themeColor = inputColor.value;
     }
 };
 
@@ -32,16 +32,16 @@ const onCancel = () => {
     if (dialogRef.value) {
         dialogRef.value.open = false;
     }
-    if (themeColorStore.color !== inputColor.value) {
-        setColorScheme(themeColorStore.color);
-        inputColor.value = themeColorStore.color;
+    if (appSettings.themeColor !== inputColor.value) {
+        setColorScheme(appSettings.themeColor);
+        inputColor.value = appSettings.themeColor;
     }
 };
 
 const resetToDefault = () => {
     if (inputColor.value !== "#0f032b") {
-        themeColorStore.$reset();
-        inputColor.value = themeColorStore.color;
+        appSettings.resetThemeColor();
+        inputColor.value = appSettings.themeColor;
     }
 };
 
