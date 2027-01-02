@@ -37,7 +37,7 @@ importers:
         version: 4.13.0
       markdown-it:
         specifier: ^15.0.3
-        version: 15.1.0
+        version: 15.3.0
       mdui:
         specifier: ^2.1.5
         version: 2.1.5
@@ -2546,8 +2546,8 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  markdown-it@15.1.0:
-    resolution: {integrity: sha512-E6taz2PK9J4gjjLUWLEbUO3l6wnlxUMY4rD221N9SQgusthhVyumVewMFdH+qSnIvD6y4Gq5pcEpIhUCeVnsCQ==}
+  markdown-it@15.3.0:
+    resolution: {integrity: sha512-phuQb7yf3trNLSuYOVjh21ELavvwouTD9jFqxvgY4VzYdWbcv0v2icOe4ewmcmTvl4phVxDFJorfIZBa7mMjlQ==}
     hasBin: true
 
   math-intrinsics@1.1.0:
@@ -5674,7 +5674,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  markdown-it@15.1.0:
+  markdown-it@15.3.0:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
