@@ -56,7 +56,7 @@ jobs:
         run: pnpm install
 
       - name: Build app
-        uses: tauri-apps/tauri-action@v1.0.0
+        uses: tauri-apps/tauri-action@v1.0.1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7.0.2

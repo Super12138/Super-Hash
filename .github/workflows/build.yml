@@ -80,7 +80,7 @@ jobs:
         run: pnpm install
 
       - name: Build app
-        uses: tauri-apps/tauri-action@v1.0.0
+        uses: tauri-apps/tauri-action@v1.0.1
         with:
           args: ${{ matrix.args }}
         #  tagName: __VERSION__
